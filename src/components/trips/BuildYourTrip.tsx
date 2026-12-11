@@ -8,7 +8,7 @@
  * "Request to book" carries every choice into the booking form (#book/<slug>?…), so nothing is typed twice.
  * Phone: a slim bar with the live price and the button stays at the bottom while the panel is on screen.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useEffect, useMemo, useState } from "react"
 import { Minus, Plus, Plane, Check } from "lucide-react"
 import { quote, MONTHS, taka, type Trip, type Choice } from "@/data/trips"

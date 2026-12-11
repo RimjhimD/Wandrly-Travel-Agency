@@ -12,10 +12,11 @@
  *                      where the sun sets as you scroll. Nothing is ever written on top of the 3D.
  */
 import dynamic from "next/dynamic"
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useEffect, useRef, useState } from "react"
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap"
 import { hasWebGL } from "@/lib/webgl"
+import { useNear } from "@/lib/near"
 import { useMounted } from "@/lib/use-mounted"
 import { SplitTitle } from "@/components/site/SplitTitle"
 import { CONTACT, CTA } from "@/data/site"
@@ -200,7 +201,8 @@ function Departures() {
 function Horizon() {
   const root = useRef<HTMLElement>(null)
   const progress = useRef(0)
-  const three = useMounted() && hasWebGL() && !prefersReducedMotion()
+  const near = useNear(root)
+  const three = useMounted() && near && hasWebGL() && !prefersReducedMotion()
   useFade(root, () => {
     gsap.to("[data-window]", {
       "--sky-top": "#0e0c16", "--sky-mid": "#2a1f4a", "--sky-low": "#7a5bb5", ease: "none",

@@ -18,7 +18,7 @@ export function ArticleMotion() {
   useEffect(() => {
     const veil = document.getElementById("grow-veil")
     // the grow may still be finishing (the article loads during it): let it land, then fade quickly
-    if (veil) Promise.all(veil.getAnimations().map((a) => a.finished)).catch(() => {}).then(() => {
+    if (veil) Promise.all(veil.getAnimations({ subtree: true }).map((a) => a.finished)).catch(() => {}).then(() => {
       veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out", fill: "forwards" }).onfinish = () => veil.remove()
     })
     const on = () => {

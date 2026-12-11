@@ -5,7 +5,7 @@
  * drag and drop. Depth is layered on top: cards rise out of the page from different depths
  * (translateZ + rotateX), photos open like a curtain, and each card tilts toward the mouse.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useRef } from "react"
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap"
 import { SplitTitle } from "@/components/site/SplitTitle"

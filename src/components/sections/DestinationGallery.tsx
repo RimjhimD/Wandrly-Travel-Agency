@@ -13,7 +13,7 @@
  * on hover, while a finger or mouse holds it, while it has keyboard focus, and with the pause button.
  * Reduced motion / data saver: the same carousel with still photos, no 3D and no auto-turning.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useCallback, useEffect, useRef, useState } from "react"
 import Autoplay from "embla-carousel-autoplay"
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react"

@@ -13,7 +13,7 @@
  *  and a bottom bar with copyright, the legal pages and the trust note.
  * Nothing sits under the header: the footer scrolls normally (no sticky reveal).
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap"

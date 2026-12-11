@@ -10,7 +10,7 @@
  * The photo is always fully visible (only its angle and zoom change), so the frame is never empty.
  * Reduced motion: the settled photo, no movement.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useRef } from "react"
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap"
 import { SplitTitle } from "@/components/site/SplitTitle"
@@ -63,7 +63,7 @@ export function Intro() {
             <figure data-frame className="relative aspect-[4/3] overflow-hidden rounded-[3px] shadow-[0_60px_120px_-40px_rgba(0,0,0,.9),0_0_0_1px_rgba(246,241,234,.06)] will-change-transform">
               <div data-img className="absolute inset-0 will-change-transform">
                 <Image src="/images/studio/planner-desk.jpg" alt="Seen from above: a hand writing with a pen on an open map, beside a passport, a camera and sunglasses"
-                  fill sizes="(min-width:1024px) 58vw, 100vw" loading="eager" className="object-cover" style={{ filter: "saturate(1.05) contrast(1.04)" }} />
+                  fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" style={{ filter: "saturate(1.05) contrast(1.04)" }} />
               </div>
               {/* golden-hour grade: warm light from the upper left, dusk violet settling in the far corner */}
               <div aria-hidden className="absolute inset-0 mix-blend-soft-light" style={{ background: "linear-gradient(135deg, rgba(254,160,60,.85) 0%, rgba(254,128,15,.45) 40%, rgba(122,91,181,.5) 100%)" }} />

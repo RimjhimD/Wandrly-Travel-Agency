@@ -14,14 +14,10 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
   return { title: `${s.title} · The Wandrly Journal`, description: s.dek, openGraph: { title: s.title, description: s.dek, images: [s.hero.src] } }
 }
 
-/** The slug is read inside <Suspense>, so the page shell can be shared and prefetched once for every
- *  story link (Next.js "instant navigation"). Every story is still prerendered in full at build time. */
+/** The URL (params) is read inside Suspense, the way Next 16 asks, so a navigation can show the
+ *  page's shell straight away. Every story is still prerendered in full at build time. */
 export default function StoryPage({ params }: PageProps<"/journal/[slug]">) {
-  return (
-    <Suspense fallback={<div className="min-h-svh bg-night" />}>
-      <Story params={params} />
-    </Suspense>
-  )
+  return <Suspense fallback={<div className="min-h-svh bg-night" />}><Story params={params} /></Suspense>
 }
 
 async function Story({ params }: { params: PageProps<"/journal/[slug]">["params"] }) {

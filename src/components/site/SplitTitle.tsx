@@ -9,7 +9,8 @@ export function SplitTitle({
 }: { as?: ElementType; children: ReactNode; className?: string; delay?: number; onLoad?: boolean }) {
   const ref = useRef<HTMLElement>(null)
   useGSAP(() => {
-    if (!ref.current || prefersReducedMotion()) return
+    // a title on the first screen (onLoad) is never held back by an animation: it is simply there
+    if (!ref.current || onLoad || prefersReducedMotion()) return
     const split = SplitText.create(ref.current, { type: "lines,words", mask: "lines", linesClass: "line" })
     // keep the gradient on the italic word after it is split
     split.words.forEach((w) => { if ((w as HTMLElement).closest(".glow-word")) (w as HTMLElement).classList.add("glow-word") })

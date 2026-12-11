@@ -32,14 +32,23 @@ export function growAndGo(el: Element, img: string, go: () => void) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return go()
   const r = el.getBoundingClientRect()
   const shown = (el.querySelector("img") as HTMLImageElement | null)?.currentSrc || img
+  const W = innerWidth, H = innerHeight
+  // a full-screen photo, shrunk with a transform to sit exactly on the card, then grown back: transforms
+  // run on the GPU, so the grow stays smooth while the story renders underneath on a slow phone.
+  // The photo inside is counter-scaled so it is never squashed.
   const v = document.createElement("div")
   v.id = "grow-veil"
-  Object.assign(v.style, {
-    position: "fixed", inset: "0", zIndex: "90", background: `#0e0c16 url("${shown}") center/cover no-repeat`,
-    clipPath: `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px)`,
-  })
+  Object.assign(v.style, { position: "fixed", left: "0", top: "0", width: W + "px", height: H + "px", zIndex: "90", overflow: "hidden", transformOrigin: "0 0", willChange: "transform", background: "#0e0c16" })
+  const pic = document.createElement("div")
+  Object.assign(pic.style, { position: "absolute", inset: "0", transformOrigin: "0 0", willChange: "transform", background: `#0e0c16 url("${shown}") center/cover no-repeat` })
+  v.appendChild(pic)
   document.body.appendChild(v)
-  v.animate([{ clipPath: v.style.clipPath, filter: "brightness(1)" }, { clipPath: "inset(0px 0px 0px 0px)", filter: "brightness(.7)" }], { duration: 420, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" })
+  const sx = Math.max(r.width, 1) / W, sy = Math.max(r.height, 1) / H
+  // inside the card the photo is drawn at the card's own proportions (cover), so counter-scale to a uniform size
+  const k = Math.max(sx, sy)
+  const opts: KeyframeAnimationOptions = { duration: 420, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }
+  v.animate([{ transform: `translate(${r.left}px, ${r.top}px) scale(${sx}, ${sy})` }, { transform: "none" }], opts)
+  pic.animate([{ transform: `translate(${(r.width - W * k) / 2 / sx}px, ${(r.height - H * k) / 2 / sy}px) scale(${k / sx}, ${k / sy})`, filter: "brightness(1)" }, { transform: "none", filter: "brightness(.7)" }], opts)
   go()
   setTimeout(() => document.getElementById("grow-veil")?.remove(), 4000) // safety net
 }

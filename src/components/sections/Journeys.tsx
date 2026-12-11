@@ -5,7 +5,7 @@
  * Depth on top: the 3 cards scroll at 3 different speeds, photos zoom out inside their frames,
  * prices roll up in sunset orange, and the featured journey has a moving gradient border.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useRef } from "react"
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap"
 import { SplitTitle } from "@/components/site/SplitTitle"

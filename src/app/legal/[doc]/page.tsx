@@ -17,27 +17,24 @@ export async function generateMetadata({ params }: PageProps<"/legal/[doc]">): P
   return d ? { title: `${d.title} · Wandrly`, description: d.intro } : {}
 }
 
-/** The doc name is read inside <Suspense> so the shell can be shared across the legal links; each
- *  page is still prerendered in full at build time. */
+/** Every page is prerendered in full at build time and sent as one piece of HTML: no Suspense
+ *  boundary, so the words show as soon as they arrive instead of waiting for the whole page (round 25). */
+/** the URL (params) is read inside Suspense, the way Next 16 asks; still prerendered in full */
 export default function LegalPage({ params }: PageProps<"/legal/[doc]">) {
-  return (
-    <Suspense fallback={<div className="min-h-svh bg-cream" />}>
-      <LegalDoc params={params} />
-    </Suspense>
-  )
+  return <Suspense fallback={<div className="min-h-svh bg-cream" />}><Legal params={params} /></Suspense>
 }
 
-async function LegalDoc({ params }: { params: PageProps<"/legal/[doc]">["params"] }) {
+async function Legal({ params }: { params: PageProps<"/legal/[doc]">["params"] }) {
   const { doc } = await params
   const d = LEGAL_DOCS.find((x) => x.slug === doc)
   if (!d) notFound()
   return (
     <article data-tone="light" className="bg-cream pb-section pt-[13.75rem] text-ink md:pt-[14.25rem] lg:pt-44">
       <div className="wrap max-w-3xl">
-        <BackLink {...UP.legal} tone="light" className="mb-6" />
-        <p className="label text-violet">Wandrly · Last updated December 2026</p>
-        <h1 className="title mt-5 text-[2.8rem] md:text-h2">{d.title}</h1>
-        <p className="mt-6 font-accent text-[1.6rem] italic leading-snug text-ink/80">{d.intro}</p>
+        <BackLink {...UP.legal} tone="light" className="wl-enter mb-6" />
+        <p className="wl-enter wl-enter-1 label text-violet">Wandrly · Last updated December 2026</p>
+        <h1 className="wl-enter wl-enter-2 title mt-5 text-[2.8rem] md:text-h2">{d.title}</h1>
+        <p className="wl-enter wl-enter-3 mt-6 font-accent text-[1.6rem] italic leading-snug text-ink/80">{d.intro}</p>
         <div className="mt-14 space-y-12">
           {d.sections.map((s) => (
             <section key={s.h}>

@@ -3,7 +3,7 @@
  * The shell every detail view opens in: a full-screen sheet that swings up out of depth
  * (rotateX + translateZ), with its own scroll, Esc / Back / × to close, and the page locked behind it.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { takeFlip, flipTime } from "@/lib/flip"
 import { motionVideoOk } from "@/lib/places"
@@ -62,7 +62,7 @@ export function SheetHero({ img, alt, eyebrow, title, sub, video }: { img: strin
   return (
     <header className="relative h-[68svh] min-h-[420px] overflow-hidden md:h-[78vh]">
       <div ref={ref} className="absolute inset-0 scale-[1.08] will-change-transform">
-        <Image src={img} alt={alt} fill loading="eager" sizes="100vw" className="animate-[photo-in_1.8s_var(--ease-silk)_both] object-cover" />
+        <Image src={img} alt={alt} fill loading="eager" sizes="100vw" className="wl-photo-open object-cover" />
         {film && (
           <video src={film} poster={img} muted loop playsInline autoPlay aria-hidden
             onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.duration) v.currentTime = flipTime() % v.duration }}
@@ -72,9 +72,9 @@ export function SheetHero({ img, alt, eyebrow, title, sub, video }: { img: strin
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-night/20" />
       <div data-grow-fade className="wrap absolute inset-x-0 bottom-0 pb-10 md:pb-16">
-        <p className="label animate-[rise_1s_.3s_var(--ease-silk)_both] text-amber">{eyebrow}</p>
-        <h2 className="title mt-4 animate-[rise_1.2s_.4s_var(--ease-silk)_both] text-[3rem] text-cream md:text-[clamp(4rem,8vw,8rem)]">{title}</h2>
-        {sub && <p className="mt-2 animate-[rise_1.2s_.5s_var(--ease-silk)_both] font-accent text-2xl italic text-lilac md:text-3xl">{sub}</p>}
+        <p className="wl-enter wl-enter-1 label text-amber">{eyebrow}</p>
+        <h2 className="wl-enter wl-enter-2 title mt-4 text-[3rem] text-cream md:text-[clamp(4rem,8vw,8rem)]">{title}</h2>
+        {sub && <p className="wl-enter wl-enter-3 mt-2 font-accent text-2xl italic text-lilac md:text-3xl">{sub}</p>}
       </div>
     </header>
   )

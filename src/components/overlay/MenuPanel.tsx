@@ -4,7 +4,7 @@
  * Left: the sections in large thin serif. Middle: one framed photo that cross-fades as you hover
  * each item (it never leaves its frame). Right: the studio, contact and the motto. Every item is a real link.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useEffect, useState } from "react"
 import { closeRoute, lockPage, planHref } from "@/lib/route"
 import { CTA, CONTACT, MOTTO } from "@/data/site"

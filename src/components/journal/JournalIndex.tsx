@@ -27,7 +27,11 @@ export function JournalIndex() {
 
   useGSAP(() => {
     if (prefersReducedMotion()) return
-    gsap.from("[data-jcard]", { y: 60, opacity: 0, rotateX: 8, duration: 1.2, ease: "expo.out", stagger: 0.08 })
+    // cards already on screen are simply there; the rest rise in as they scroll into view
+    gsap.utils.toArray<HTMLElement>("[data-jcard]").forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight * 0.92) return
+      gsap.from(el, { y: 50, opacity: 0, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } })
+    })
   }, { scope: root, dependencies: [cat], revertOnUpdate: true })
 
   return (

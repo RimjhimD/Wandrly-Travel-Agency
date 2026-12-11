@@ -4,7 +4,7 @@
  * want to travel (shows trips whose best season includes it) and the kind of trip. Choices live in
  * the URL (?region=…&budget=…&month=…&type=…), so a filtered list can be shared.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { TRIPS, MONTHS, fromPrice, taka } from "@/data/trips"

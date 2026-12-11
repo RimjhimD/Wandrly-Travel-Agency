@@ -15,17 +15,13 @@ export async function generateMetadata({ params }: PageProps<"/trips/[slug]">): 
   return { title: `${t.title} · Wandrly`, description: d, openGraph: { title: t.title, description: d, images: [t.hero] } }
 }
 
-/** The slug is read inside <Suspense> (like the journal), so the page shell is shared and prefetched once;
- *  every package is still prerendered in full at build time. Unknown slugs get a real 404 in src/proxy.ts. */
+/** Every page is prerendered in full at build time and sent as one piece of HTML: no Suspense
+ *  boundary, so the words show as soon as they arrive instead of waiting for the whole page (round 25). */
 export default function TripPage({ params }: PageProps<"/trips/[slug]">) {
-  return (
-    <Suspense fallback={<div className="min-h-svh bg-night" />}>
-      <Package params={params} />
-    </Suspense>
-  )
+  return <Suspense fallback={<div className="min-h-svh bg-night" />}><Trip params={params} /></Suspense>
 }
 
-async function Package({ params }: { params: PageProps<"/trips/[slug]">["params"] }) {
+async function Trip({ params }: { params: PageProps<"/trips/[slug]">["params"] }) {
   const t = trip((await params).slug)
   if (!t) notFound()
   return <TripView t={t} />

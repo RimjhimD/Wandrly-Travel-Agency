@@ -20,10 +20,11 @@
  * Short pin: about 2 screens for all six regions. No WebGL / reduced motion: a still list instead.
  */
 import dynamic from "next/dynamic"
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useEffect, useRef, useState, type MutableRefObject } from "react"
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap"
 import { hasWebGL } from "@/lib/webgl"
+import { useNear } from "@/lib/near"
 import { useMounted } from "@/lib/use-mounted"
 import { REGIONS } from "@/data/site"
 import { cn } from "@/lib/utils"
@@ -67,7 +68,9 @@ export function WorldGlobe() {
   const [cardOn, setCardOn] = useState<string | null>(null)
   const [gold, setGold] = useState<Golden | null>(null)
   const mounted = useMounted()
-  const three = mounted && hasWebGL()
+  // the 3D globe starts only when its section comes near the screen (not with the first screen)
+  const near = useNear(root)
+  const three = mounted && near && hasWebGL()
   const phone = mounted && window.innerWidth < 1024
   const films = mounted && motionVideoOk()
 

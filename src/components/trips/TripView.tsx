@@ -5,9 +5,10 @@
  * month, travellers, flights, live price) → what's included and not → best time and visa notes →
  * FAQs → a closing band with both buttons again.
  */
+import { blurOf } from "@/data/blurs"
 import { BackLink, BackEnd } from "@/components/site/BackButton"
 import { BACK_FLOAT, UP } from "@/lib/back"
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import Link from "next/link"
 import { CalendarDays, Moon, Plane, Stamp } from "lucide-react"
 import { fromPrice, MONTHS, taka, TRIPS, type Trip } from "@/data/trips"
@@ -26,15 +27,15 @@ export function TripView({ t }: { t: Trip }) {
     <article className="bg-night text-cream">
       {/* hero */}
       <header className="relative flex min-h-[86svh] items-end overflow-hidden">
-        <div className={BACK_FLOAT}><BackLink {...UP.trip} focus={`/trips/${t.slug}`} /></div>
-        <Image src={t.hero} alt={t.heroAlt} fill preload loading="eager" fetchPriority="high" sizes="100vw" className="object-cover" />
+        <div className={BACK_FLOAT}><BackLink {...UP.trip} focus={`/trips/${t.slug}`} className="wl-enter" /></div>
+        <Image src={t.hero} alt={t.heroAlt} fill preload loading="eager" fetchPriority="high" decoding="sync" sizes="100vw" quality={55} placeholder={blurOf(t.hero) ?? "empty"} className="wl-photo-open go object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,12,22,.55)_0%,rgba(14,12,22,.1)_35%,rgba(14,12,22,.55)_70%,#0e0c16_100%)]" />
-        <div className="wrap relative pb-14 pt-[13.75rem] md:pb-20 md:pt-[14.25rem] lg:pt-48">
-          <BackLink {...UP.trip} focus={`/trips/${t.slug}`} className="mb-6 lg:hidden" />
-          <nav aria-label="Breadcrumb" className="label text-[0.75rem] text-cream/80"><Link href="/trips" className="tap hover:text-amber">All trips</Link> <span aria-hidden>·</span> {t.region}</nav>
-          <h1 className="mt-5 max-w-5xl font-display text-[clamp(2.6rem,7vw,6.4rem)] leading-[0.95] text-cream [text-shadow:0_2px_40px_rgba(14,12,22,.5)]">{t.title}</h1>
-          <p className="mt-5 font-accent text-[1.35rem] italic text-cream/90 md:text-[1.6rem]">{t.place} · {t.nights + 1} days, {t.nights} nights</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <div className="wrap relative pb-14 pt-[13.75rem] md:pb-20 md:pt-[14.25rem] lg:pt-[14.5rem] xl:pt-48">
+          <BackLink {...UP.trip} focus={`/trips/${t.slug}`} className="wl-enter mb-6 lg:hidden" />
+          <nav aria-label="Breadcrumb" className="wl-enter wl-enter-1 label text-[0.75rem] text-cream/80"><Link href="/trips" className="tap hover:text-amber">All trips</Link> <span aria-hidden>·</span> {t.region}</nav>
+          <h1 className="wl-enter wl-enter-2 mt-5 max-w-5xl font-display text-[clamp(2.6rem,7vw,6.4rem)] leading-[0.95] text-cream [text-shadow:0_2px_40px_rgba(14,12,22,.5)]">{t.title}</h1>
+          <p className="wl-enter wl-enter-3 mt-5 font-accent text-[1.35rem] italic text-cream/90 md:text-[1.6rem]">{t.place} · {t.nights + 1} days, {t.nights} nights</p>
+          <div className="wl-enter wl-enter-3 mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
             <p className="text-cream/80"><span className="label text-[0.75rem]">from </span><span className="num text-[clamp(1.9rem,3vw,2.5rem)] text-sunset">{taka(from)}</span> <span className="whitespace-nowrap">per person</span></p>
             <div className="flex flex-wrap gap-3">
               <a href="#build" className="inline-flex h-12 items-center rounded-full bg-sunset px-7 text-[0.75rem] font-medium uppercase tracking-[0.22em] text-night shadow-[0_10px_40px_-10px_var(--sunset)] transition-colors hover:bg-amber">Plan this trip</a>

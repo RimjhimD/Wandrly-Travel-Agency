@@ -1,6 +1,6 @@
 import { SmoothScroll } from "@/components/site/SmoothScroll"
 import { Nav } from "@/components/site/Nav"
-import { PaperPlaneFlight } from "@/components/three/PaperPlaneFlight"
+import { PaperPlaneLazy } from "@/components/three/PaperPlaneLazy"
 import { WanderBangladesh } from "@/components/sections/WanderBangladesh"
 import { Footer } from "@/components/site/Footer"
 import { Hero } from "@/components/sections/Hero"
@@ -40,7 +40,7 @@ export default function Home() {
       </main>
       <Footer home="" />
       {/* the logo's paper plane flies down the page once the hero has gone, and lands in the footer */}
-      <PaperPlaneFlight />
+      <PaperPlaneLazy />
       <Overlays />
     </>
   )

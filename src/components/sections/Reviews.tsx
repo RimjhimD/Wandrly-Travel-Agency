@@ -9,7 +9,7 @@
  * Short pin: about one and a half screens for all five, with arrows and a counter to step through.
  * Reduced motion: the cards are simply listed.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useRef, useState } from "react"
 import { StepNav, pinGo } from "@/components/site/StepNav"
 import { ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap"

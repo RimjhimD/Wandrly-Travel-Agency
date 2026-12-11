@@ -5,7 +5,7 @@
  * never sits like a heavy dark block on a light page.
  */
 import { useEffect, useState } from "react"
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { NAV, CTA } from "@/data/site"
 import { cn } from "@/lib/utils"
 

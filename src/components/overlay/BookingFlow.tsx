@@ -8,7 +8,7 @@
  * GHL webhook is set in src/config/booking.ts, it is also posted there). A thank-you screen explains
  * the next steps: your planner replies within 24 hours, confirms flights and hotels, then you pay a deposit.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { closeRoute, lockPage } from "@/lib/route"
 import { trip, quote, MONTHS, taka, type Choice } from "@/data/trips"

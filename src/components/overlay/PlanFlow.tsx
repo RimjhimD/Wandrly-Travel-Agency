@@ -9,7 +9,7 @@
  * "Send" opens WhatsApp or email with the whole trip filled in, then a thank-you screen.
  * The studio number and email come from src/config/contact.ts.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { closeRoute, lockPage } from "@/lib/route"
 import { GUIDES, guide } from "@/data/details"

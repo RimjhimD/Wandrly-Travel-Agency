@@ -7,7 +7,7 @@
  * "What we handle" section, which said much the same thing).
  */
 import { MagicCard } from "@/components/ui/magic-card"
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useRef } from "react"
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap"
 import { SplitTitle } from "@/components/site/SplitTitle"

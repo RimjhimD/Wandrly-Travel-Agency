@@ -4,7 +4,7 @@ import { placeVideo } from "@/lib/places"
  * The four kinds of detail view: destination guide, signature journey, journal story, way to wander.
  * Every one ends in the same CTA ("Plan my trip"), opening the plan flow with the choice already filled in.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import type { ReactNode } from "react"
 import { Sheet, SheetHero } from "./Sheet"
 import { ArrowLeft } from "lucide-react"

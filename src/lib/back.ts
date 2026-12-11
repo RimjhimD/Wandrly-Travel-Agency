@@ -14,7 +14,8 @@ export const UP = {
 } as const
 
 /** desktop only: the Back floating on the photo, where it has always been */
-export const BACK_FLOAT = "wrap absolute inset-x-0 top-[7.75rem] z-20 hidden lg:block"
+// 1024–1279: the top bar is taller (ends at 141px), so Back sits lower with clear space below it
+export const BACK_FLOAT = "wrap absolute inset-x-0 top-[9.75rem] z-20 hidden lg:block xl:top-[7.75rem]"
 
 /** sessionStorage key: the card to return to when going up to a list */
 export const FOCUS_KEY = "wandrly-focus"

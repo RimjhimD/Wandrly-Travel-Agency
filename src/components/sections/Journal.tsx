@@ -7,10 +7,10 @@
  * Clicking a page grows it into the full article at /journal/<slug> (lib/flip.ts growAndGo).
  * "Explore the journal" opens the journal page with every story.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap"
 import { SplitTitle } from "@/components/site/SplitTitle"
 import { FEATURED, STORIES, storyHref } from "@/lib/journal"
@@ -42,16 +42,7 @@ function Book() {
   const st = useRef<ScrollTrigger | null>(null)
   const [page, setPage] = useState(0)
   const open = useOpen()
-  const router = useRouter()
   const N = BOOK.length
-  // the book's stories are fetched as soon as the book comes near the screen, so a tap opens at once
-  useEffect(() => {
-    const el = root.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { BOOK.forEach((s) => router.prefetch(storyHref(s.slug))); io.disconnect() } }, { rootMargin: "100% 0px" })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [router])
   useGSAP(() => {
     const leaves = gsap.utils.toArray<HTMLElement>("[data-leaf]")
     if (prefersReducedMotion()) return

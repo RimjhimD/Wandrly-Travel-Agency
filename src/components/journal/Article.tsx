@@ -4,9 +4,10 @@
  * column with wide photos, pairs, a pull quote, a practical box, a dotted route map, and at the end
  * the places and journey it belongs to, "Plan my trip", and stories to read next.
  */
+import { blurOf } from "@/data/blurs"
 import { BackLink, BackEnd } from "@/components/site/BackButton"
 import { BACK_FLOAT, UP } from "@/lib/back"
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import Link from "next/link"
 import type { Block, Pic, Story } from "@/data/journal-types"
 import { GUIDES } from "@/data/details"
@@ -81,20 +82,20 @@ export function Article({ s }: { s: Story }) {
       <ArticleMotion />
       {/* the cinematic opening */}
       <header className="relative flex min-h-[max(88svh,560px)] items-end overflow-hidden">
-        <div className={BACK_FLOAT}><BackLink {...UP.story} focus={storyHref(s.slug)} /></div>
-        <div className="absolute inset-0 animate-[photo-in_.6s_ease-out_both]">
-          <Image src={s.hero.src} alt={s.hero.alt} fill preload loading="eager" fetchPriority="high" sizes="100vw" className="object-cover" />
+        <div className={BACK_FLOAT}><BackLink {...UP.story} focus={storyHref(s.slug)} className="wl-enter" /></div>
+        <div className="absolute inset-0">
+          <Image src={s.hero.src} alt={s.hero.alt} fill preload loading="eager" fetchPriority="high" decoding="sync" sizes="100vw" quality={55} placeholder={blurOf(s.hero.src) ?? "empty"} className="wl-photo-open go object-cover" />
           {s.hero.video && <HeroFilm src={s.hero.video} poster={s.hero.src} />}
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,12,22,.55)_0%,rgba(14,12,22,.1)_35%,rgba(14,12,22,.55)_70%,var(--night)_100%)]" />
-        <div className="wrap relative pb-12 pt-[13.75rem] md:pb-20 md:pt-[14.25rem] lg:pt-48">
-          <BackLink {...UP.story} focus={storyHref(s.slug)} className="mb-6 lg:hidden" />
-          <p className="label animate-[show_.25s_ease-out_both] text-[0.75rem] text-amber">
+        <div className="wrap relative pb-12 pt-[13.75rem] md:pb-20 md:pt-[14.25rem] lg:pt-[14.5rem] xl:pt-48">
+          <BackLink {...UP.story} focus={storyHref(s.slug)} className="wl-enter mb-6 lg:hidden" />
+          <p className="wl-enter wl-enter-1 label text-[0.75rem] text-amber">
             <Link href={`/journal?cat=${encodeURIComponent(s.cat)}`} className="tap hover:text-cream">{s.cat}</Link> · {s.region} · {s.read}
           </p>
-          <h1 className={cn("title mt-5 max-w-5xl animate-[show_.25s_ease-out_both] text-cream [text-shadow:0_2px_40px_rgba(14,12,22,.5)]", s.title.length > 48 ? "text-[2.2rem] md:text-[clamp(3rem,4.8vw,5rem)]" : "text-[2.7rem] md:text-[clamp(3.6rem,6.4vw,6.6rem)]")}>{s.title}</h1>
-          <p className="mt-6 max-w-2xl animate-[show_.25s_ease-out_both] font-accent text-[1.4rem] italic leading-snug text-cream/90 md:text-[1.75rem]">{s.dek}</p>
-          <p className="label mt-6 text-[0.75rem] text-cream/70">{s.date} · By your Wandrly planner</p>
+          <h1 className={cn("wl-enter wl-enter-2 title mt-5 max-w-5xl text-cream [text-shadow:0_2px_40px_rgba(14,12,22,.5)]", s.title.length > 48 ? "text-[2.2rem] md:text-[clamp(3rem,4.8vw,5rem)]" : "text-[2.7rem] md:text-[clamp(3.6rem,6.4vw,6.6rem)]")}>{s.title}</h1>
+          <p className="wl-enter wl-enter-3 mt-6 max-w-2xl font-accent text-[1.4rem] italic leading-snug text-cream/90 md:text-[1.75rem]">{s.dek}</p>
+          <p className="wl-enter wl-enter-3 label mt-6 text-[0.75rem] text-cream/70">{s.date} · By your Wandrly planner</p>
         </div>
       </header>
 

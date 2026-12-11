@@ -12,7 +12,7 @@
  * below with dots, arrows and a "1 / 4" counter. "See all trips" opens All trips filtered to Bangladesh.
  * Motion runs on transform and opacity only (plus a one-off line draw); reduced motion: all of it off.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap"

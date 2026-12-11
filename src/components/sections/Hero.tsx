@@ -7,7 +7,7 @@
  * Layer 3: the copy. The title is plain white, thin and huge — never the gradient word.
  * Phone: picture first, text below it.
  */
-import Image from "next/image"
+import Image from "@/components/site/Photo"
 import { useEffect, useRef, useState } from "react"
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap"
 import { SplitTitle } from "@/components/site/SplitTitle"
@@ -28,9 +28,10 @@ export function Hero() {
   const video = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
 
-  // The film is in the page's HTML (not added by script), so the browser starts downloading it
-  // together with the poster instead of after the scripts load. Reduced motion or data saver:
-  // stop it and keep the poster.
+  // The poster photo comes first and shows at once; the film (the right file for the screen size,
+  // picked by the media queries on its sources) starts downloading only once the page has loaded,
+  // so it never competes with the poster, the words or the fonts. Reduced motion or data saver:
+  // no film, the poster stays.
   useEffect(() => {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     const v = video.current
@@ -39,8 +40,10 @@ export function Hero() {
       v.pause(); v.removeAttribute("autoplay"); v.preload = "none"; v.removeAttribute("src"); v.style.display = "none"
       return
     }
-    // already playing before React hydrated (the usual case on a fast connection)
-    if (!v.paused && v.readyState >= 3) requestAnimationFrame(() => setPlaying(true))
+    let t = 0
+    const start = () => { t = window.setTimeout(() => { v.preload = "auto"; v.play().catch(() => {}) }, 300) }
+    if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true })
+    return () => { removeEventListener("load", start); clearTimeout(t) }
   }, [])
 
   useGSAP(() => {
@@ -51,9 +54,9 @@ export function Hero() {
     // on desktop/tablet the words sit over the film and drift away with it; on a phone they sit under
     // the film, so they stay put (fading them there left an empty dark band with half a button)
     if (window.innerWidth >= 768) tl.to("[data-hero-copy]", { yPercent: -30, opacity: 0, ease: "none" }, 0)
-    gsap.from("[data-hero-media]", { scale: 1.18, duration: 2.6, ease: "expo.out", delay })
-    gsap.from("[data-hero-fade]", { opacity: 0, y: 24, duration: 1.3, ease: "expo.out", stagger: 0.1, delay: delay + 0.7 })
-    gsap.from("[data-hero-line]", { scaleX: 0, transformOrigin: "0% 50%", duration: 1.8, ease: "expo.inOut", delay: delay + 1.1 })
+    // the film settles gently; the words are never held back (they are on screen from the first paint)
+    gsap.from("[data-hero-media]", { scale: 1.06, duration: 1.2, ease: "expo.out", delay })
+    gsap.from("[data-hero-line]", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.8, ease: "expo.out", delay })
   }, { scope: root })
 
   return (
@@ -61,9 +64,9 @@ export function Hero() {
       {/* layer 1: poster + film */}
       <div className="relative h-[62svh] overflow-hidden md:absolute md:inset-0 md:h-auto">
         <div data-hero-media className="absolute inset-[-6%_0] will-change-transform">
-          <Image src={HERO.img} alt={HERO.alt} fill preload loading="eager" fetchPriority="high" sizes="100vw" className="object-cover" />
+          <Image src={HERO.img} alt={HERO.alt} fill preload loading="eager" fetchPriority="high" decoding="sync" sizes="100vw" quality={55} className="object-cover" />
           {/* sources are picked by screen width in HTML (media on source tags), so no script is needed to start */}
-            <video ref={video} autoPlay muted loop playsInline preload="auto" aria-hidden
+            <video ref={video} muted loop playsInline preload="none" aria-hidden
               onPlaying={() => setPlaying(true)}
               className={cn("absolute inset-0 size-full object-cover transition-opacity duration-700 motion-reduce:hidden", playing ? "opacity-100" : "opacity-0")}>
               <source media="(max-width: 767px)" src={HERO_VIDEO.phone.webm} type="video/webm" />
