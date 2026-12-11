@@ -48,7 +48,9 @@ export function Hero() {
 
   useGSAP(() => {
     if (prefersReducedMotion()) return
-    const delay = document.documentElement.dataset.opening ? 1.7 : 0
+    // the film settles as the opening hands over to it (opening j hands over at 4.1 s)
+    const op = document.documentElement.dataset.opening
+    const delay = op === "j" ? 3.7 : op ? 1.7 : 0
     const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } })
     tl.to("[data-hero-media]", { yPercent: 16, scale: 1.1, ease: "none" }, 0)
     // on desktop/tablet the words sit over the film and drift away with it; on a phone they sit under

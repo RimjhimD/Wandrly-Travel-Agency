@@ -36,11 +36,11 @@ export function Opening() {
       html.classList.remove("opening-skip")
       off()
     }
-    const skip = () => { html.classList.add("opening-skip"); setTimeout(finish, 380) }
+    const skip = () => { if (gone) return; html.classList.add("opening-skip"); setTimeout(finish, 380) }
     const evs = ["wheel", "touchstart", "pointerdown", "keydown"] as const
     const off = () => evs.forEach((e) => window.removeEventListener(e, skip))
     evs.forEach((e) => window.addEventListener(e, skip, { passive: true, once: true }))
-    const t = setTimeout(finish, html.dataset.opening === "j" ? 2750 : 2150)
+    const t = setTimeout(finish, html.dataset.opening === "j" ? 4750 : 2150)
     return () => { clearTimeout(t); off() }
   }, [])
 
@@ -56,7 +56,7 @@ export function Opening() {
         <span className="op-j-line" />
         <span className="op-j-word">Wandrly</span>
         <span className="op-j-motto">Wander beautifully</span>
-        <Route id="rj" d="M-80 760 C 300 720, 520 430, 800 470 S 1300 330, 1700 250" begin="0.35s" dur="1.05s" />
+        <Route id="rj" d="M-80 760 C 300 720, 520 430, 800 470 S 1300 330, 1700 250" begin="0.8s" dur="1.8s" />
       </div>
       {/* A · Horizon */}
       <div className="op op-a">

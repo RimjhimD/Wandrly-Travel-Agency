@@ -225,7 +225,10 @@ html.js .wl-photo-open:not(.go) { animation-play-state: paused; } /* played on l
 .opening, .op { display: none; }
 html[data-opening] .opening { display: block; position: fixed; inset: 0; z-index: 95; pointer-events: none; animation: op-gone 0s 2.1s forwards; }
 html[data-opening="a"] .op-a, html[data-opening="b"] .op-b, html[data-opening="c"] .op-c, html[data-opening="j"] .op-j { display: block; position: absolute; inset: 0; overflow: hidden; }
-html[data-opening="j"] .opening { animation-delay: 2.7s; }
+/* opening j, about 4.7 s with calm easing (round 27): sun rises 0.1–1.7 · horizon line 0.2–1.4 ·
+   wordmark 0.5–2.2 · route and plane 0.8–2.6 · three photos open from the horizon 2.1–4.2 ·
+   hand-over to the hero film 4.1–4.7 */
+html[data-opening="j"] .opening { animation-delay: 4.7s; }
 html.opening-skip .opening { animation: op-fade .35s ease forwards; }
 @keyframes op-gone { to { visibility: hidden; } }
 @keyframes op-fade { to { opacity: 0; visibility: hidden; } }
@@ -269,28 +272,28 @@ html.opening-skip .opening { animation: op-fade .35s ease forwards; }
 /* J · The journey: sun from the logo → route + plane → three photos open in layers → fold into the horizon */
 /* hand-over to the hero: the whole opening dissolves at once (the old fold closed to a thin line
    across the middle, and that line showed a slice of the last photo) */
-.op-j { --hz: 56%; animation: op-j-out .55s 2.15s cubic-bezier(.4,0,.2,1) forwards; }
+.op-j { --hz: 56%; animation: op-j-out .6s 4.1s cubic-bezier(.45,0,.25,1) forwards; }
 @keyframes op-j-out { to { opacity: 0; transform: scale(1.03); filter: blur(4px); } }
 .op-j-night { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% var(--hz), #2a1d3f, var(--night) 70%); }
-.op-j-sky { position: absolute; left: 0; right: 0; top: 0; height: var(--hz); overflow: hidden; animation: op-fade .35s 1.1s forwards; }
+.op-j-sky { position: absolute; left: 0; right: 0; top: 0; height: var(--hz); overflow: hidden; animation: op-fade .6s 2.15s ease forwards; }
 .op-j-sun { position: absolute; left: 50%; bottom: 0; width: 26vmin; height: 26vmin; margin-left: -13vmin; border-radius: 50%;
   background: linear-gradient(180deg, #ffd9a8 0%, var(--amber) 28%, var(--sunset) 55%, var(--violet) 82%, var(--sea) 100%);
-  box-shadow: 0 0 140px 30px rgba(254,128,15,.33); transform: translateY(100%); animation: op-j-rise .95s .1s cubic-bezier(.22,1,.36,1) forwards; }
+  box-shadow: 0 0 140px 30px rgba(254,128,15,.33); transform: translateY(100%); animation: op-j-rise 1.6s .1s cubic-bezier(.33,1,.68,1) forwards; }
 @keyframes op-j-rise { to { transform: translateY(42%); } }
 .op-j-line { position: absolute; left: 0; right: 0; top: var(--hz); height: 1px; z-index: 3; background: linear-gradient(90deg, transparent, var(--sunset) 18%, #ffd9a8 50%, var(--sea) 82%, transparent);
   box-shadow: 0 0 18px rgba(254,128,15,.7); transform: scaleX(0); animation: op-line .6s cubic-bezier(.65,0,.35,1) forwards; }
 .op-j-word { position: absolute; left: 0; right: 0; top: calc(var(--hz) + 3.2vmin); z-index: 3; text-align: center; font-family: var(--font-display); color: var(--cream);
   font-size: clamp(1.5rem, 3.4vw, 2.8rem); letter-spacing: .62em; text-indent: .62em; text-transform: uppercase; opacity: 0;
-  animation: op-word .9s .3s cubic-bezier(.22,1,.36,1) forwards, op-fade .3s 1.15s forwards; }
+  animation: op-word 1.3s .5s cubic-bezier(.33,1,.68,1) forwards, op-fade .5s 2.05s ease forwards; }
 .op-j-motto { position: absolute; left: 0; right: 0; bottom: 9vh; z-index: 3; text-align: center; font-family: var(--font-accent); font-style: italic; color: var(--cream);
-  font-size: clamp(1.3rem, 2.6vw, 2rem); text-shadow: 0 2px 30px rgba(14,12,22,.7); opacity: 0; animation: op-show .5s 1.45s forwards; }
+  font-size: clamp(1.3rem, 2.6vw, 2rem); text-shadow: 0 2px 30px rgba(14,12,22,.7); opacity: 0; animation: op-show .8s 2.7s ease forwards; }
 .op-j-photo { position: absolute; inset: 0; z-index: 2; background-size: cover; background-position: center;
   /* each photo dissolves in over the whole frame (no clip band: the band read as a stray strip) */
   opacity: 0; transform: scale(1.08);
-  animation: op-j-open .7s calc(1.05s + var(--i) * .3s) cubic-bezier(.4,0,.2,1) forwards; }
+  animation: op-j-open 1.05s calc(2.1s + var(--i) * .55s) cubic-bezier(.45,0,.25,1) forwards; }
 .op-j-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,12,22,.25), rgba(14,12,22,.05) 40%, rgba(14,12,22,.55)); }
 @keyframes op-j-open { to { opacity: 1; transform: scale(1); } }
-.op-j .op-route { z-index: 3; animation: op-fade .35s 1.25s forwards; }
+.op-j .op-route { z-index: 3; animation: op-fade .5s 2.55s ease forwards; }
 @media (max-width: 700px) { .op-j-sun { width: 40vmin; height: 40vmin; margin-left: -20vmin; } }
 
 @keyframes flap { from { transform: rotateX(-90deg); opacity: .2 } }
@@ -351,7 +354,7 @@ html[data-type="c"] .title, html[data-type="c"] .font-display { font-weight: 400
 }
 
 /* opening j: the horizon line and the wordmark leave as the first photo arrives, so nothing crosses the photos */
-.op-j .op-j-line { animation: op-line .6s cubic-bezier(.65,0,.35,1) forwards, op-j-clear .3s 1.05s forwards; }
+.op-j .op-j-line { animation: op-line 1.2s .2s cubic-bezier(.45,0,.25,1) forwards, op-j-clear .5s 2.05s ease forwards; }
 @keyframes op-j-clear { to { opacity: 0; } }
 
 /* Wander Bangladesh: the route draws out from Dhaka; the light in view breathes */
