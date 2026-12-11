@@ -1,0 +1,347 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ==========================================================================
+   WANDRLY · Dusk Editorial design tokens
+   Defined ONCE here. Every colour, font, size, space and motion speed in the
+   site comes from these names. Colours come from Brand Logo/logo.png:
+   sunset orange (top) → violet (middle) → sea blue (bottom), plus white.
+   Use them in Tailwind as: bg-night, text-cream, text-sunset, border-hair,
+   font-display, font-accent, font-body, text-mega, p-section …
+   ========================================================================== */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ---- Brand colours ---- */
+  --night: #0e0c16;      /* main dark background (evening sky after sunset) */
+  --dusk: #1a1630;       /* violet-dark panels and cards on dark */
+  --dusk-2: #241e40;     /* raised panels on dark */
+  --cream: #f4eee6;      /* light sections, text on dark */
+  --sand: #e3d6c6;       /* soft titles on dark */
+  --stone: #8b8296;      /* muted text */
+  --sunset: #fe800f;     /* LOGO ORANGE – button, prices, the sun */
+  --amber: #ffb46b;      /* small labels on dark, glow */
+  --violet: #7a5bb5;     /* LOGO VIOLET – glows, italic words */
+  --lilac: #b9a6e0;      /* violet text on dark */
+  --sea: #016ae8;        /* LOGO BLUE – routes, sea */
+  --deep-sea: #0a2350;   /* sea shadows */
+  --white: #ffffff;      /* the paper plane, text on photos */
+  --ink: #15121f;        /* text on cream */
+
+  /* the logo gradient, used only as light: hairlines, glows, one italic word */
+  --grad-logo: linear-gradient(90deg, var(--sunset), var(--violet) 55%, var(--sea));
+  --grad-logo-v: linear-gradient(180deg, var(--sunset), var(--violet) 55%, var(--sea));
+
+  /* ---- Typefaces (all free Google Fonts, SIL OFL, self-hosted by next/font) ---- */
+  --fd: var(--font-italiana), "Times New Roman", serif;
+  --fa: var(--font-cormorant), Georgia, serif;
+  --fb: var(--font-jost), system-ui, sans-serif;
+  --fn: var(--font-cormorant), Georgia, serif;
+  --fw-body: 300;
+
+  /* ---- Type scale (fluid) ---- */
+  --fs-mega: clamp(3.4rem, 10vw, 10rem);
+  --fs-h1: clamp(3.1rem, 8.4vw, 8.6rem);
+  --fs-h2: clamp(2.6rem, 5.6vw, 5.6rem);
+  --fs-h3: clamp(1.6rem, 2.2vw, 2.1rem);
+  --fs-lead: clamp(1.05rem, 1.3vw, 1.2rem);
+  --fs-body: 1rem;
+  --fs-label: 0.75rem;
+
+  /* ---- Spacing scale (8-point) ---- */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --space-section: clamp(72px, 12vh, 150px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --max: 1280px;
+
+  /* ---- Motion ---- */
+  --ease-silk: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-curtain: cubic-bezier(0.7, 0, 0.2, 1);
+  --dur-slow: 1.4s;
+  --dur-base: 0.9s;
+
+  /* ---- shadcn semantic tokens, pointed at the brand ---- */
+  --background: var(--night);
+  --foreground: var(--cream);
+  --card: var(--dusk);
+  --card-foreground: var(--cream);
+  --popover: var(--dusk);
+  --popover-foreground: var(--cream);
+  --primary: var(--sunset);
+  --primary-foreground: var(--night);
+  --secondary: var(--dusk-2);
+  --secondary-foreground: var(--cream);
+  --muted: var(--dusk);
+  --muted-foreground: var(--stone);
+  --accent: var(--dusk-2);
+  --accent-foreground: var(--cream);
+  --destructive: #e5484d;
+  --border: color-mix(in srgb, var(--cream) 14%, transparent);
+  --input: color-mix(in srgb, var(--cream) 20%, transparent);
+  --ring: var(--amber);
+  --radius: 0px;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-dusk: var(--dusk);
+  --color-dusk-2: var(--dusk-2);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-stone: var(--stone);
+  --color-sunset: var(--sunset);
+  --color-amber: var(--amber);
+  --color-violet: var(--violet);
+  --color-lilac: var(--lilac);
+  --color-sea: var(--sea);
+  --color-deep-sea: var(--deep-sea);
+  --color-ink: var(--ink);
+  --color-hair: var(--border);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: var(--fd);   /* huge thin all-caps titles */
+  --font-accent: var(--fa);    /* one italic word, quotes */
+  --font-body: var(--fb);      /* body, labels, buttons */
+  --font-num: var(--fn);       /* prices: lining figures */
+  --font-hand: var(--font-caveat), "Bradley Hand", cursive; /* Polaroid captions (Wander Bangladesh) */
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+
+  --text-mega: var(--fs-mega);
+  --text-h1: var(--fs-h1);
+  --text-h2: var(--fs-h2);
+  --text-h3: var(--fs-h3);
+  --text-lead: var(--fs-lead);
+  --text-label: var(--fs-label);
+
+  --spacing-section: var(--space-section);
+  --spacing-gutter: var(--gutter);
+  --container-site: var(--max);
+
+  --ease-silk: var(--ease-silk);
+  --ease-curtain: var(--ease-curtain);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { background: var(--night); overflow-x: clip; } /* clip (not hidden) keeps sticky working */
+  body {
+    @apply bg-background text-foreground font-body;
+    font-weight: var(--fw-body);
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    overflow-x: clip;         /* never overflow hidden on html: it breaks sticky */
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--sunset); color: var(--night); }
+}
+
+/* ---------- reusable brand pieces ---------- */
+@layer components {
+  .wrap { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; }
+  .title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: 0.96; letter-spacing: 0.01em; }
+  .label { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-label); letter-spacing: 0.26em; text-transform: uppercase; }
+  /* one italic word in the logo gradient */
+  .glow-word {
+    font-family: var(--font-accent); font-style: italic; text-transform: none; letter-spacing: 0;
+    background: var(--grad-logo); -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 0.06em;
+  }
+  /* prices and figures: even, lining digits in the price face */
+  .num { font-family: var(--font-num); font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1; letter-spacing: 0.02em; }
+  .hairline { height: 1px; background: var(--grad-logo); }
+  .lines > .line { overflow: hidden; padding-bottom: 0.04em; }
+}
+
+/* everything that moves is switched off for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------------------------------------------------------------- overlays (detail views, menu, plan flow) */
+@keyframes veil-in { from { opacity: 0 } }
+@keyframes sheet-in { from { opacity: 0; transform: translate3d(0, 8vh, -220px) rotateX(9deg) } }
+@keyframes photo-in { from { transform: scale(1.05) } }
+/* words on a page: there at once, with only a very short soft fade (no delay) */
+@keyframes show { from { opacity: 0; transform: translateY(6px) } }
+@keyframes rise { from { opacity: 0; transform: translateY(28px) } }
+@keyframes menu-in { from { clip-path: circle(0% at calc(100% - 9rem) 3rem) } to { clip-path: circle(150% at calc(100% - 9rem) 3rem) } }
+@keyframes step-in { from { opacity: 0; transform: rotateY(-24deg) translate3d(60px, 0, -160px) } }
+@keyframes plane-bob { 50% { transform: translateY(-3px) rotate(-4deg) } }
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-["] { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------- the opening (see components/site/Opening.tsx) */
+.opening, .op { display: none; }
+html[data-opening] .opening { display: block; position: fixed; inset: 0; z-index: 95; pointer-events: none; animation: op-gone 0s 2.1s forwards; }
+html[data-opening="a"] .op-a, html[data-opening="b"] .op-b, html[data-opening="c"] .op-c, html[data-opening="j"] .op-j { display: block; position: absolute; inset: 0; overflow: hidden; }
+html[data-opening="j"] .opening { animation-delay: 2.7s; }
+html.opening-skip .opening { animation: op-fade .35s ease forwards; }
+@keyframes op-gone { to { visibility: hidden; } }
+@keyframes op-fade { to { opacity: 0; visibility: hidden; } }
+.op-route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.op-draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: op-draw 1s cubic-bezier(.45,0,.2,1) forwards; }
+@keyframes op-draw { to { stroke-dashoffset: 0; } }
+.op-plane { opacity: 0; animation: op-show .2s forwards; }
+@keyframes op-show { to { opacity: 1; } }
+
+/* A · Horizon */
+.op-a-top, .op-a-bottom { position: absolute; left: 0; right: 0; height: 50%; background: var(--night); overflow: hidden; }
+.op-a-top { top: 0; animation: op-up .75s 1.3s cubic-bezier(.76,0,.24,1) forwards; }
+.op-a-bottom { bottom: 0; animation: op-down .75s 1.3s cubic-bezier(.76,0,.24,1) forwards; }
+@keyframes op-up { to { transform: translateY(-100%); } }
+@keyframes op-down { to { transform: translateY(100%); } }
+.op-a-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--sunset) 20%, var(--violet) 55%, var(--sea) 80%, transparent); transform: scaleX(0); animation: op-line .7s cubic-bezier(.65,0,.35,1) forwards, op-fade .4s 1.3s forwards; }
+@keyframes op-line { to { transform: scaleX(1); } }
+.op-a-sun { position: absolute; left: 50%; bottom: 0; width: 22vmin; height: 22vmin; margin-left: -11vmin; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #ffd9a8, var(--amber) 35%, var(--sunset) 70%); box-shadow: 0 0 120px 20px rgba(254,128,15,.35); transform: translateY(100%); animation: op-sun 1s .3s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes op-sun { to { transform: translateY(35%); } }
+.op-a-word { position: absolute; left: 0; right: 0; top: 4vmin; text-align: center; font-family: var(--font-display); color: var(--cream); font-size: clamp(1.4rem, 3vw, 2.4rem); letter-spacing: .6em; text-indent: .6em; text-transform: uppercase; opacity: 0; animation: op-word .9s .45s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes op-word { from { opacity: 0; letter-spacing: 1.2em; } to { opacity: 1; letter-spacing: .6em; } }
+
+/* B · Postcards */
+.op-b { background: var(--night); perspective: 1400px; animation: op-bg .45s 1.55s forwards; }
+@keyframes op-bg { to { background: transparent; } }
+.op-b-card { position: absolute; left: 50%; top: 50%; width: min(34vmin, 300px); aspect-ratio: 3/4; object-fit: cover; margin: calc(min(34vmin, 300px) * -.6665) 0 0 calc(min(34vmin, 300px) * -.5); box-shadow: 0 40px 80px -20px rgba(0,0,0,.8); opacity: 0; transform: rotateY(-75deg) translate3d(120px, 0, -400px); animation: op-card .7s calc(var(--i) * .22s) cubic-bezier(.22,1,.36,1) forwards, op-fade .3s 1.35s forwards; }
+@keyframes op-card { to { opacity: 1; transform: rotateZ(calc((var(--i) - 1) * 5deg)) translate3d(calc((var(--i) - 1) * 6vmin), 0, 0); } }
+.op-b-grow { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(.6); clip-path: inset(calc(50% - min(34vmin, 300px) * .6665) calc(50% - min(34vmin, 300px) * .5) round 2px); opacity: 0; animation: op-show .25s .7s forwards, op-grow .75s 1.05s cubic-bezier(.76,0,.24,1) forwards, op-fade .4s 1.7s forwards; }
+@keyframes op-grow { to { clip-path: inset(0 0 round 0); filter: brightness(.6); } }
+.op-b-word { position: absolute; left: 0; right: 0; bottom: 9vh; text-align: center; font-family: var(--font-display); color: var(--cream); font-size: clamp(1.2rem, 2.4vw, 2rem); letter-spacing: .6em; text-indent: .6em; text-transform: uppercase; opacity: 0; animation: op-show .6s .3s forwards, op-fade .3s 1.1s forwards; }
+
+/* C · Iris */
+@property --iris { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.op-c-night { position: absolute; inset: 0; background: var(--night); --iris: 0px; -webkit-mask: radial-gradient(circle at 50% 45%, transparent var(--iris), #000 calc(var(--iris) + 1px)); mask: radial-gradient(circle at 50% 45%, transparent var(--iris), #000 calc(var(--iris) + 1px)); animation: op-iris .95s .95s cubic-bezier(.76,0,.24,1) forwards; }
+@keyframes op-iris { to { --iris: 150vmax; } }
+.op-c-ring { position: absolute; left: 50%; top: 45%; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #ffd9a8, var(--sunset) 70%); box-shadow: 0 0 30px 6px rgba(254,128,15,.55); transform: translate(-50%, -50%) scale(0); animation: op-dot .35s .8s cubic-bezier(.22,1,.36,1) forwards, op-fade .3s 1.25s forwards; }
+@keyframes op-dot { to { transform: translate(-50%, -50%) scale(1); } }
+.op-c::after { content: ""; position: absolute; left: 50%; top: 45%; width: 300vmax; height: 300vmax; border-radius: 50%; border: 1px solid var(--amber); box-shadow: 0 0 24px rgba(254,128,15,.5); transform: translate(-50%, -50%) scale(0); animation: op-ringgrow .95s .95s cubic-bezier(.76,0,.24,1) forwards; }
+@keyframes op-ringgrow { to { transform: translate(-50%, -50%) scale(1); opacity: .2; } }
+.op-c .op-route { animation: op-fade .4s 1.1s forwards; }
+/* J · The journey: sun from the logo → route + plane → three photos open in layers → fold into the horizon */
+/* hand-over to the hero: the whole opening dissolves at once (the old fold closed to a thin line
+   across the middle, and that line showed a slice of the last photo) */
+.op-j { --hz: 56%; animation: op-j-out .55s 2.15s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes op-j-out { to { opacity: 0; transform: scale(1.03); filter: blur(4px); } }
+.op-j-night { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% var(--hz), #2a1d3f, var(--night) 70%); }
+.op-j-sky { position: absolute; left: 0; right: 0; top: 0; height: var(--hz); overflow: hidden; animation: op-fade .35s 1.1s forwards; }
+.op-j-sun { position: absolute; left: 50%; bottom: 0; width: 26vmin; height: 26vmin; margin-left: -13vmin; border-radius: 50%;
+  background: linear-gradient(180deg, #ffd9a8 0%, var(--amber) 28%, var(--sunset) 55%, var(--violet) 82%, var(--sea) 100%);
+  box-shadow: 0 0 140px 30px rgba(254,128,15,.33); transform: translateY(100%); animation: op-j-rise .95s .1s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes op-j-rise { to { transform: translateY(42%); } }
+.op-j-line { position: absolute; left: 0; right: 0; top: var(--hz); height: 1px; z-index: 3; background: linear-gradient(90deg, transparent, var(--sunset) 18%, #ffd9a8 50%, var(--sea) 82%, transparent);
+  box-shadow: 0 0 18px rgba(254,128,15,.7); transform: scaleX(0); animation: op-line .6s cubic-bezier(.65,0,.35,1) forwards; }
+.op-j-word { position: absolute; left: 0; right: 0; top: calc(var(--hz) + 3.2vmin); z-index: 3; text-align: center; font-family: var(--font-display); color: var(--cream);
+  font-size: clamp(1.5rem, 3.4vw, 2.8rem); letter-spacing: .62em; text-indent: .62em; text-transform: uppercase; opacity: 0;
+  animation: op-word .9s .3s cubic-bezier(.22,1,.36,1) forwards, op-fade .3s 1.15s forwards; }
+.op-j-motto { position: absolute; left: 0; right: 0; bottom: 9vh; z-index: 3; text-align: center; font-family: var(--font-accent); font-style: italic; color: var(--cream);
+  font-size: clamp(1.3rem, 2.6vw, 2rem); text-shadow: 0 2px 30px rgba(14,12,22,.7); opacity: 0; animation: op-show .5s 1.45s forwards; }
+.op-j-photo { position: absolute; inset: 0; z-index: 2; background-size: cover; background-position: center;
+  /* each photo dissolves in over the whole frame (no clip band: the band read as a stray strip) */
+  opacity: 0; transform: scale(1.08);
+  animation: op-j-open .7s calc(1.05s + var(--i) * .3s) cubic-bezier(.4,0,.2,1) forwards; }
+.op-j-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,12,22,.25), rgba(14,12,22,.05) 40%, rgba(14,12,22,.55)); }
+@keyframes op-j-open { to { opacity: 1; transform: scale(1); } }
+.op-j .op-route { z-index: 3; animation: op-fade .35s 1.25s forwards; }
+@media (max-width: 700px) { .op-j-sun { width: 40vmin; height: 40vmin; margin-left: -20vmin; } }
+
+@keyframes flap { from { transform: rotateX(-90deg); opacity: .2 } }
+
+/* ---------------------------------------------------------------- globe: holographic screens + the traveller */
+.holo { transform: rotateY(var(--r, 0deg)); transform-style: preserve-3d; transition: transform .8s var(--ease-silk); }
+a:hover > .holo { transform: rotateY(0deg) translateZ(40px); }
+.holo-glass {
+  border-radius: 3px;
+  outline: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); outline-offset: 0;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sea) 10%, transparent), 0 0 36px -6px color-mix(in srgb, var(--sea) 70%, transparent), 0 30px 60px -20px rgba(0,0,0,.8);
+  opacity: .82; transition: opacity .6s ease, box-shadow .6s ease;
+}
+.holo-glass::after { /* glass sheen + fine scan lines */
+  content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(125deg, rgba(255,255,255,.22), transparent 38%),
+              repeating-linear-gradient(180deg, rgba(185,166,224,.07) 0 1px, transparent 1px 4px);
+}
+a:hover .holo-glass, .holo-chosen { opacity: 1; }
+.holo-chosen {
+  outline-color: var(--amber);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--sunset) 14%, transparent), 0 0 60px -4px color-mix(in srgb, var(--sunset) 75%, transparent), 0 40px 80px -20px rgba(0,0,0,.9);
+  animation: holo-float 6s ease-in-out infinite;
+}
+@keyframes holo-in { from { opacity: 0; transform: rotateY(var(--r, 0deg)) translate3d(0, 30px, -320px) scale(.35); filter: blur(8px) brightness(2); } }
+@keyframes holo-float { 50% { transform: translateY(-6px); } }
+@keyframes reach { 50% { transform: rotate(-3deg); } }
+@keyframes wave { 50% { transform: translateX(-36px); } }
+/* journal paper: warm, slightly uneven, like a real notebook page */
+.paper { background-color: #f7f0e4; background-image: radial-gradient(120% 80% at 0% 0%, rgba(254,180,107,.10), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(122,91,181,.07), transparent 60%), repeating-linear-gradient(180deg, transparent 0 31px, rgba(21,18,31,.045) 31px 32px); }
+
+/* ---------------------------------------------------------------- type comparison (?type=a|b|c, preview only) */
+html[data-type="b"] { --fa: var(--font-instrument), Georgia, serif; --fn: var(--font-instrument), Georgia, serif; --fw-body: 400; }
+html[data-type="c"] { --fd: var(--font-bodoni), "Didot", serif; --fa: var(--font-bodoni), Georgia, serif; --fn: var(--font-bodoni), Georgia, serif; --fw-body: 400; }
+html[data-type="c"] .title, html[data-type="c"] .font-display { font-weight: 400; letter-spacing: 0.02em; }
+@keyframes region-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* ---------------------------------------------------------------- journal articles: one calm reading column */
+.article-body > .col { width: min(680px, 100%); margin-inline: auto; }
+/* journal book: a page's words fade only while that page is mid-turn, so text is never seen squashed */
+[data-leaf] .leaf-text { transition: opacity .25s ease; }
+/* a turning leaf keeps its photo and words (hiding them left a blank lined page on screen); the back face is hidden past 90° anyway */
+@keyframes sun-up { from { transform: translate(-50%, 110%); } to { transform: translate(-50%, 50%); } }
+@keyframes eq { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+
+/* every tap target is at least 44 × 44 px (links keep their underline on the text, not the box) */
+@utility tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+@utility tap-line {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+
+/* opening j: the horizon line and the wordmark leave as the first photo arrives, so nothing crosses the photos */
+.op-j .op-j-line { animation: op-line .6s cubic-bezier(.65,0,.35,1) forwards, op-j-clear .3s 1.05s forwards; }
+@keyframes op-j-clear { to { opacity: 0; } }
+
+/* Wander Bangladesh: the route draws out from Dhaka; the light in view breathes */
+@keyframes bd-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* Wander Bangladesh map: the outline draws in once the section appears; reduced motion shows it whole */
+.bd-outline { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; transition: stroke-dashoffset 2.4s var(--ease-silk), fill-opacity 1.2s ease 1.6s; }
+[data-drawn] .bd-outline { stroke-dashoffset: 0; fill-opacity: 1; }
+/* the route from Dhaka to the trip in view draws itself; the previous one fades */
+.bd-route { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1.3s var(--ease-silk), opacity .7s ease; }
+.bd-route[data-on] { stroke-dashoffset: 0; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .bd-outline, .bd-route { transition: none; } .bd-outline { stroke-dashoffset: 0; fill-opacity: 1; } }
+@keyframes bd-ring { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes bd-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: .7; } }
