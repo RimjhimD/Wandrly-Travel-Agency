@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { share } from "@/lib/share"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { TripView } from "@/components/trips/TripView"
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/trips/[slug]">): 
   const t = trip((await params).slug)
   if (!t) return {}
   const d = `${t.place}, ${t.nights + 1} days from Dhaka, from ${taka(fromPrice(t))} per person. ${t.intro.split(". ")[0]}.`
-  return { title: `${t.title} · Wandrly`, description: d, openGraph: { title: t.title, description: d, images: [t.hero] } }
+  return share(`${t.title} · Wandrly`, d, `/trips/${t.slug}`)
 }
 
 /** Every page is prerendered in full at build time and sent as one piece of HTML: no Suspense

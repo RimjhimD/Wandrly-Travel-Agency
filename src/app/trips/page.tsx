@@ -1,14 +1,16 @@
 import type { Metadata } from "next"
+import { share } from "@/lib/share"
 import { BackLink, BackEnd } from "@/components/site/BackButton"
 import { FocusCard } from "@/components/site/FocusCard"
 import { UP } from "@/lib/back"
 import { TripFinder } from "@/components/trips/TripFinder"
 import { WeHandleLine } from "@/components/trips/WeHandle"
 
-export const metadata: Metadata = {
-  title: "All trips · Wandrly",
-  description: "Every Wandrly journey from Dhaka, at home in Bangladesh and abroad, with honest prices in taka. Filter by where, budget, month and the kind of trip.",
-}
+export const metadata: Metadata = share(
+  "All trips · Wandrly",
+  "Every Wandrly journey from Dhaka, at home in Bangladesh and abroad, with honest prices in taka. Filter by where, budget, month and the kind of trip.",
+  "/trips",
+)
 
 export default function TripsPage() {
   return (

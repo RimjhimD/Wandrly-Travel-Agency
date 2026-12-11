@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { share } from "@/lib/share"
 import { Suspense } from "react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/legal/[doc]">): Promise<Metadata> {
   const { doc } = await params
   const d = LEGAL_DOCS.find((x) => x.slug === doc)
-  return d ? { title: `${d.title} · Wandrly`, description: d.intro } : {}
+  return d ? share(`${d.title} · Wandrly`, d.intro, `/legal/${d.slug}`) : {}
 }
 
 /** Every page is prerendered in full at build time and sent as one piece of HTML: no Suspense

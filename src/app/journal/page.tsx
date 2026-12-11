@@ -1,5 +1,6 @@
 import { blurOf } from "@/data/blurs"
 import type { Metadata } from "next"
+import { share } from "@/lib/share"
 import { BackLink, BackEnd } from "@/components/site/BackButton"
 import { FocusCard } from "@/components/site/FocusCard"
 import { BACK_FLOAT, UP } from "@/lib/back"
@@ -7,10 +8,11 @@ import Image from "@/components/site/Photo"
 import { JournalIndex } from "@/components/journal/JournalIndex"
 import { STORIES } from "@/lib/journal"
 
-export const metadata: Metadata = {
-  title: "The Wandrly Journal · Stories, guides and the best time to go",
-  description: "Trip stories, guides, packing notes, food and culture from our planners in Dhaka: safari, Japan, the Alps, the islands, and our own Bangladesh.",
-}
+export const metadata: Metadata = share(
+  "The Wandrly Journal · Stories, guides and the best time to go",
+  "Trip stories, guides, packing notes, food and culture from our planners in Dhaka: safari, Japan, the Alps, the islands, and our own Bangladesh.",
+  "/journal",
+)
 
 export default function JournalPage() {
   const cover = STORIES.find((s) => s.slug === "bangladesh-coast-to-hills") ?? STORIES[0]

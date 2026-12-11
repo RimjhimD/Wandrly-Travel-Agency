@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { share } from "@/lib/share"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { Article } from "@/components/journal/Article"
@@ -11,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/journal/[slug]">): Promise<Metadata> {
   const s = story((await params).slug)
   if (!s) return {}
-  return { title: `${s.title} · The Wandrly Journal`, description: s.dek, openGraph: { title: s.title, description: s.dek, images: [s.hero.src] } }
+  return share(`${s.title} · The Wandrly Journal`, s.dek, `/journal/${s.slug}`)
 }
 
 /** The URL (params) is read inside Suspense, the way Next 16 asks, so a navigation can show the
