@@ -26,7 +26,7 @@ import { subsolar } from "@/lib/sun"
 import { latLngToVec } from "./Globe"
 
 export type Mood = { flight?: boolean; sun?: boolean; beacons?: boolean }
-type Props = { progress: MutableRefObject<number>; mood: Mood; onFlight?: (slug: string) => void; onCard?: (slug: string | null) => void }
+type Props = { progress: MutableRefObject<number>; mood: Mood; onFlight?: (slug: string) => void; onCard?: (slug: string | null) => void; onReady?: () => void }
 
 const R = 1
 const N = REGIONS.length
@@ -411,7 +411,14 @@ function Scene({ progress, mood, onFlight, onCard, mobile }: Props & { mobile: b
   )
 }
 
-export default function GlobeStudio(props: Props) {
+/** tells the page once the first real frame of the globe has been drawn */
+function FirstFrame({ onReady }: { onReady?: () => void }) {
+  const done = useRef(false)
+  useFrame(() => { if (!done.current) { done.current = true; requestAnimationFrame(() => onReady?.()) } })
+  return null
+}
+
+export default function GlobeStudio({ onReady, ...props }: Props) {
   const wrap = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
   const mobile = useMounted() && window.innerWidth < 700
@@ -425,7 +432,8 @@ export default function GlobeStudio(props: Props) {
       <Canvas frameloop={visible ? "always" : "never"} camera={{ position: [0, 0, mobile ? 3.9 : 4.3], fov: 40 }} dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
         <Scene {...props} mobile={mobile} />
-        <WarmUp />
+        <WarmUp onDone={onReady} />
+        <FirstFrame onReady={onReady} />
       </Canvas>
     </div>
   )

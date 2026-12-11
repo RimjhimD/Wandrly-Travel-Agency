@@ -24,7 +24,7 @@ import Image from "@/components/site/Photo"
 import { useEffect, useRef, useState, type MutableRefObject } from "react"
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap"
 import { hasWebGL } from "@/lib/webgl"
-import { useNear } from "@/lib/near"
+import { useNear, useSoon } from "@/lib/near"
 import { useMounted } from "@/lib/use-mounted"
 import { REGIONS } from "@/data/site"
 import { cn } from "@/lib/utils"
@@ -70,8 +70,13 @@ export function WorldGlobe() {
   const mounted = useMounted()
   // the 3D globe starts only when its section comes near the screen (not with the first screen)
   const near = useNear(root)
-  const three = mounted && near && hasWebGL()
   const phone = mounted && window.innerWidth < 1024
+  // on phones and tablets the globe also starts in the background soon after the page opens, so a
+  // fast scroll never meets an empty space; it stays paused until it is on screen (see GlobeStudio)
+  const soon = useSoon(phone)
+  const three = mounted && (near || soon) && hasWebGL()
+  // until the moving globe has drawn its first frame, a soft still picture of it holds its place
+  const [globeReady, setGlobeReady] = useState(false)
   const films = mounted && motionVideoOk()
 
   useEffect(() => {
@@ -121,7 +126,12 @@ export function WorldGlobe() {
       <div ref={stage} className="wrap relative z-10 flex h-full flex-col pb-6 pt-[84px] md:pb-10 md:pt-[104px] lg:grid lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-[4vw] lg:pb-[5vh] lg:pt-[100px]">
       <div className="relative min-h-0 flex-1 lg:order-2 lg:h-full">
         {v === "3" && <SunsetSky />}
-        <div className="absolute inset-0 z-[2]">{three ? (studio ? <GlobeStudio progress={progress} mood={mood} onFlight={setFlight} onCard={setCardOn} /> : <Globe progress={progress} />) : null}</div>
+        {phone && studio && (
+          // eslint-disable-next-line @next/next/no-img-element -- a tiny local placeholder, shown before any 3D loads
+          <img src="/images/globe/globe-still.webp" alt="" aria-hidden decoding="async"
+            className={cn("pointer-events-none absolute inset-0 z-[1] h-full w-full object-contain transition-opacity duration-700", globeReady ? "opacity-0" : "opacity-80")} />
+        )}
+        <div className="absolute inset-0 z-[2]">{three ? (studio ? <GlobeStudio progress={progress} mood={mood} onFlight={setFlight} onCard={setCardOn} onReady={() => setGlobeReady(true)} /> : <Globe progress={progress} />) : null}</div>
         {three && v === "1" && <Moons key={region.name} places={places} progress={progress} films={films} phone={phone} />}
         {three && v === "2" && <FlightPath key={region.name} places={places} progress={progress} films={films} phone={phone} />}
         {three && v === "3" && <Windows key={region.name} places={places} progress={progress} films={films} phone={phone} />}

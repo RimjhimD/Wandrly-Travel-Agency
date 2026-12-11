@@ -6,14 +6,14 @@
 import { useEffect } from "react"
 import { useThree } from "@react-three/fiber"
 
-export function WarmUp() {
+export function WarmUp({ onDone }: { onDone?: () => void } = {}) {
   const { gl, scene, camera } = useThree()
   useEffect(() => {
-    const run = () => { try { gl.compile(scene, camera); gl.render(scene, camera) } catch {} }
+    const run = () => { try { gl.compile(scene, camera); gl.render(scene, camera); onDone?.() } catch {} }
     const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void }
     if (w.requestIdleCallback) { const id = w.requestIdleCallback(run, { timeout: 4000 }); return () => w.cancelIdleCallback?.(id) }
     const t = setTimeout(run, 1500)
     return () => clearTimeout(t)
-  }, [gl, scene, camera])
+  }, [gl, scene, camera]) // eslint-disable-line react-hooks/exhaustive-deps -- run once per scene; onDone may be a new function each render
   return null
 }

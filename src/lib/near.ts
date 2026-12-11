@@ -16,3 +16,22 @@ export function useNear(ref: RefObject<Element | null>, margin = "200% 0px") {
   }, [ref, margin, near])
   return near
 }
+
+/**
+ * True a little after the page has finished loading and the browser is idle (and stays true).
+ * Used on phones and tablets to start the 3D globe in the background, so a fast scroll never
+ * reaches an empty space while it is still loading.
+ */
+export function useSoon(enabled: boolean, delay = 1200) {
+  const [soon, setSoon] = useState(false)
+  useEffect(() => {
+    if (!enabled || soon) return
+    const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void }
+    let t = 0, idle = 0
+    const go = () => { t = window.setTimeout(() => { idle = w.requestIdleCallback ? w.requestIdleCallback(() => setSoon(true), { timeout: 2000 }) : window.setTimeout(() => setSoon(true), 300) }, delay) }
+    if (document.readyState === "complete") go()
+    else window.addEventListener("load", go, { once: true })
+    return () => { window.removeEventListener("load", go); clearTimeout(t); if (idle) (w.cancelIdleCallback ? w.cancelIdleCallback(idle) : clearTimeout(idle)) }
+  }, [enabled, soon, delay])
+  return soon
+}
