@@ -71,9 +71,17 @@ export function WorldGlobe() {
   // the 3D globe starts only when its section comes near the screen (not with the first screen)
   const near = useNear(root)
   const phone = mounted && window.innerWidth < 1024
-  // on phones and tablets the globe also starts in the background soon after the page opens, so a
-  // fast scroll never meets an empty space; it stays paused until it is on screen (see GlobeStudio)
-  const soon = useSoon(phone)
+  // on every screen the globe also starts in the background soon after the page opens, so a fast
+  // scroll never meets an empty space; it stays paused until it is on screen (see GlobeStudio)
+  const soon = useSoon(mounted)
+  // fetch the globe's code as soon as the browser is free, so starting it later is instant
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void }
+    const get = () => { void import("@/components/three/GlobeStudio") }
+    if (w.requestIdleCallback) { const id = w.requestIdleCallback(get, { timeout: 1500 }); return () => w.cancelIdleCallback?.(id) }
+    const t = setTimeout(get, 800)
+    return () => clearTimeout(t)
+  }, [])
   const three = mounted && (near || soon) && hasWebGL()
   // until the moving globe has drawn its first frame, a soft still picture of it holds its place
   const [globeReady, setGlobeReady] = useState(false)
@@ -126,7 +134,7 @@ export function WorldGlobe() {
       <div ref={stage} className="wrap relative z-10 flex h-full flex-col pb-6 pt-[84px] md:pb-10 md:pt-[104px] lg:grid lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-[4vw] lg:pb-[5vh] lg:pt-[100px]">
       <div className="relative min-h-0 flex-1 lg:order-2 lg:h-full">
         {v === "3" && <SunsetSky />}
-        {phone && studio && (
+        {mounted && studio && (
           // eslint-disable-next-line @next/next/no-img-element -- a tiny local placeholder, shown before any 3D loads
           <img src="/images/globe/globe-still.webp" alt="" aria-hidden decoding="async"
             className={cn("pointer-events-none absolute inset-0 z-[1] h-full w-full object-contain transition-opacity duration-700", globeReady ? "opacity-0" : "opacity-80")} />
